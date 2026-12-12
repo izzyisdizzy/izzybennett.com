@@ -1,0 +1,60 @@
+---
+title: "Frozen Chicken Thigh"
+category: "main"
+description: "easy to freeze and reheat"
+keywords: ["frozen", "chicken"]
+prepTime: 30
+cookTime: 20
+servings: 12
+oven: "425"
+ingredients:
+  - group: "Marinade"
+    items:
+      - name: "olive oil"
+        qty: "6"
+        unit: "tbsp"
+      - name: "lemons"
+        qty: "2"
+        detail: "zested then juiced"
+      - name: "garlic cloves"
+        qty: "6"
+        detail: "crushed"
+      - name: "dried oregano"
+        qty: "4"
+        unit: "tsp"
+      - name: "dried thyme"
+        qty: "2"
+        unit: "tsp"
+      - name: "dried rosemary"
+        qty: "1"
+        unit: "tsp"
+      - name: "sweet paprika"
+        qty: "2"
+        unit: "tsp"
+      - name: "onion powder"
+        qty: "2"
+        unit: "tsp"
+      - name: "salt"
+        qty: "1"
+        unit: "tbsp"
+      - name: "black pepper"
+        qty: "1"
+        unit: "tsp"
+      - name: "red pepper flakes"
+        qty: "1/2"
+        unit: "tsp"
+  - items:
+      - name: "boneless chicken thigh"
+        qty: "4"
+        unit: "lb"
+steps:
+  - group: "Marinade"
+    items:
+      - "Mix the marinade ingredients together into a large bowl."
+      - "Cut the chicken into 1 inch cubes."
+      - "Put the chicken into the marinade and let it marinate *15 minutes to 2 hours.*"
+      - "Preheat oven to *425 degrees.*"
+      - "Put marinated chicken on a pan and cook for *18 to 20 minutes.* To brown the chicken more, broil the last two minutes."
+      - "To freeze: Spread the chicken onto parchment paper and freeze for 2 hours. Then move into tupperware or a freezer bag."
+      - "To reheat from frozen bake at *375 degrees* for *8-12 minutes.*"
+---
