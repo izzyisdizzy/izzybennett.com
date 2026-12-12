@@ -52,8 +52,8 @@ steps:
     items:
       - "Mix the marinade ingredients together into a large bowl."
       - "Cut the chicken into 1 inch cubes."
-      - "Put the chicken into the marinade and let it marinate **15 minutes to 2 hours.*"
-      - "Preheat oven to *425 degrees.**"
+      - "Put the chicken into the marinade and let it marinate **15 minutes to 2 hours.**"
+      - "Preheat oven to **425 degrees.**"
       - "Put marinated chicken on a pan and cook for **18 to 20 minutes.** To brown the chicken more, broil the last two minutes."
       - "To freeze: Spread the chicken onto parchment paper and freeze for 2 hours. Then move into tupperware or a freezer bag."
       - "To reheat from frozen bake at **375 degrees** for **8-12 minutes.**"
