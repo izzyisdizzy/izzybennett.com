@@ -78,6 +78,7 @@ notes:
   - "Baked: store airtight for up to 5 days."
   - "Frozen dough: store airtight for about 3 months."
 vegan:
+  cookTime: 14
   ingredients:
     - items:
         - name: "vegan butter sticks"

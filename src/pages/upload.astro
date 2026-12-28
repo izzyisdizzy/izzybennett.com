@@ -191,8 +191,8 @@ const lights = '<span class="dz-window__light"></span><span class="dz-window__li
       </Window>
 
       <!-- The optional vegan version (engine v2.4 `vegan`). Ticking the box shows the editor and,
-           the first time, copies the ingredients above into it (see startVegan). Steps and notes
-           left empty are omitted from the file, so the page reuses the originals. -->
+           the first time, copies the ingredients above into it (see startVegan). Steps, notes and
+           cook time left empty are omitted from the file, so the page reuses the originals. -->
       <Window title="vegan.txt" aria-labelledby="vegan-heading" class="iz-window-open" bodyClass={windowBody}>
         <div class={sectionHead}>
           <h2 id="vegan-heading" class={sectionHeading}>Vegan version (optional)</h2>
@@ -224,6 +224,10 @@ const lights = '<span class="dz-window__light"></span><span class="dz-window__li
             </div>
           </div>
           <div id="vegan-notes-list" class="flex flex-col gap-2 empty:hidden"></div>
+          <div class={`${fieldCol} max-w-[200px]`}>
+            <label for="vegan-cookTime" class={labelCls}>Vegan cook <span class={hint}>min (empty = same)</span></label>
+            <input id="vegan-cookTime" type="number" min="0" step="1" inputmode="numeric" class={fieldInput} />
+          </div>
         </div>
       </Window>
 
@@ -954,11 +958,13 @@ const lights = '<span class="dz-window__light"></span><span class="dz-window__li
         draft: $('#draft').checked,
       };
     }
-    // Empty steps/notes are left out, which is how the page knows to reuse the originals.
+    // Empty steps/notes/cook time are left out, which is how the page knows to reuse the originals.
     function readVegan() {
       const steps = readGroups('#vegan-steps-list', 'step-group', collectStringItems('step'));
       const notes = listVals('#vegan-notes-list', 'note');
+      const cookTime = numOrUndef('#vegan-cookTime');
       return {
+        ...(cookTime !== undefined && { cookTime }),
         ingredients: readGroups('#vegan-ingredients-list', 'group', collectIngredientItems),
         ...(steps.length && { steps }),
         ...(notes.length && { notes }),
@@ -1084,6 +1090,7 @@ const lights = '<span class="dz-window__light"></span><span class="dz-window__li
         // The same envelopes one level down. Safe to indent line by line: q() escapes newlines,
         // so no value spans lines.
         const V = [];
+        if (r.vegan.cookTime !== undefined) V.push(`cookTime: ${r.vegan.cookTime}`);
         serializeGroups(V, 'ingredients', r.vegan.ingredients, serializeIngredientItem);
         if (r.vegan.steps?.length) serializeGroups(V, 'steps', r.vegan.steps, serializeStringItem);
         if (r.vegan.notes?.length) {
@@ -1115,6 +1122,7 @@ const lights = '<span class="dz-window__light"></span><span class="dz-window__li
       const numeric = [
         ['Prep time', r.prepTime, 0],
         ['Cook time', r.cookTime, 0],
+        ['Vegan cook time', r.vegan?.cookTime, 0],
         ['Servings', r.servings, 1],
       ];
       for (const [name, v, min] of numeric) {
@@ -1487,9 +1495,11 @@ const lights = '<span class="dz-window__light"></span><span class="dz-window__li
       // Only when it has its own: an empty list means "same as the original", so seed nothing.
       if (v.steps?.length) fillGroups('#vegan-steps-list', 'tpl-step-group', 'step-group', '.steps-items', addStep, v.steps);
       fillList('#vegan-notes-list', 'note', v.notes);
+      $('#vegan-cookTime').value = v.cookTime ?? '';
     }
     function resetVegan() {
       for (const sel of ['#vegan-ingredients-list', '#vegan-steps-list', '#vegan-notes-list']) $(sel).innerHTML = '';
+      $('#vegan-cookTime').value = '';
       showVegan(false);
     }
 

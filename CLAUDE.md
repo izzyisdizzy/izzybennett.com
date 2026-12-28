@@ -26,8 +26,8 @@ Pages, with two small backends alongside it. Tech decisions, and why:
   `name`) and `grams` (override). Steps can reference an ingredient as `[[key]]`
   or `[[key|display text]]`; unbracketed prose is still matched lexically. An
   unknown or ambiguous `[[key]]` **fails the build**, listing the valid keys.
-  Since engine v2.4, an optional `vegan` block (its own full `ingredients`, plus `steps` / `notes`
-  that fall back to the originals when omitted) gives the page a "Vegan version" button. Its
+  Since engine v2.4, an optional `vegan` block (its own full `ingredients`, plus `steps` / `notes` /
+  `cookTime` that fall back to the originals when omitted) gives the page a "Vegan version" button. Its
   `[[key]]`s, reused steps included, resolve against the vegan ingredients.
   `/upload` has inputs for all of them (Yield/Oven, the vegan.txt window, and a Key + Grams line under each
   ingredient) and checks `[[key]]` refs before publishing. Any field `/upload` can't

@@ -22,7 +22,7 @@
     "@fontsource/space-mono": "^5.3.0",
     "@izzy/auth-client": "github:izzyisdizzy/auth-client#v1.0.0",
     "@izzy/cafe-menu": "github:izzyisdizzy/cafe-menu#v1.0.0",
-    "@izzy/recipe-engine": "github:izzyisdizzy/recipe-engine#065dac713db6ec1de0949d73d5080c6bf0ce259e",
+    "@izzy/recipe-engine": "github:izzyisdizzy/recipe-engine#45328323bb5e40ac8c5e9b3b80bd1a7a12a821ad",
     "@tailwindcss/vite": "^4.3.3",
     "astro": "^7.4.2",
     "tailwindcss": "^4.3.3"
