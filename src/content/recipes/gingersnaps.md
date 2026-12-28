@@ -1,8 +1,8 @@
 ---
-title: "Thin, Chewy Gingersnaps"
+title: "Gingersnaps"
 category: "dessert"
 keywords: ["cookies", "ginger", "molasses", "baking"]
-cookTime: 15
+cookTime: 14
 oven: "350°F (175°C)"
 tools:
   - "Large mixing bowl or saucepan"
@@ -36,7 +36,7 @@ ingredients:
       - name: "ground cloves"
         qty: "½"
         unit: "tsp"
-      - name: "fine salt"
+      - name: "salt"
         qty: "¾"
         unit: "tsp"
   - group: "Wet"
@@ -66,19 +66,19 @@ ingredients:
 steps:
   - items:
       - "Melt the [[unsalted-butter|butter]] in a large mixing bowl or saucepan. Cool about **10 minutes**, until just warm."
-      - "While it cools, whisk the [[all-purpose-flour|flour]], [[baking-soda]], spices and [[fine-salt|salt]] in another bowl."
+      - "While it cools, whisk the [[all-purpose-flour|flour]], [[baking-soda]], spices and [[salt]] in another bowl."
       - "By hand, whisk the [[light-brown-sugar]], [[granulated-sugar]] and [[unsulphured-molasses|molasses]] into the [[unsalted-butter|butter]] until smooth, then the [[large-egg|egg]] until glossy. Fold in the dry ingredients just until no dry flour remains."
       - "Cover and chill until firm enough to scoop, about **45 minutes** in the fridge or **15 to 20 minutes** in the freezer."
       - "Scoop, roll into balls, coat in [[turbinado-sugar|turbinado]] and flatten slightly. Freeze any you're not baking now."
       - "Heat the oven to **350°F (175°C)** and line a baking sheet with parchment. Space the cookies 2 to 3 inches apart."
-      - "Bake until the edges are firm and the centers are soft but not wet in the cracks. From frozen: **15 minutes**. From chilled: about **2 minutes longer** than your first batch, which came out gooey."
+      - "Bake until the edges are firm and the centers are soft but not wet in the cracks. From frozen: **14 minutes**. From chilled: about **13 minutes**."
       - "Rap the pan on the counter 2 or 3 times while hot."
-      - "Cool on the sheet for **10 minutes**, then fully on a rack so the chew sets."
+      - "Cool on the sheet for **10 minutes**, then fully on a rack so the chew sets **20-30 minutes**."
 notes:
   - "Baked: store airtight for up to 5 days."
   - "Frozen dough: store airtight for about 3 months."
 vegan:
-  cookTime: 14
+  cookTime: 13
   ingredients:
     - items:
         - name: "vegan butter sticks"
@@ -106,7 +106,7 @@ vegan:
         - name: "ground cloves"
           qty: "½"
           unit: "tsp"
-        - name: "fine salt"
+        - name: "salt"
           qty: "¾"
           unit: "tsp"
           detail: "½ tsp if the butter is salted"
@@ -142,12 +142,12 @@ vegan:
   steps:
     - items:
         - "Gently melt the [[vegan-butter|vegan butter]] in a large mixing bowl or saucepan. Cool about **10 minutes**, until just warm. Stir the [[ground-flaxseed|flaxseed]] and [[water]] together and let it gel while the butter cools."
-        - "Whisk the [[all-purpose-flour|flour]], [[baking-soda]], spices and [[fine-salt|salt]] in another bowl."
+        - "Whisk the [[all-purpose-flour|flour]], [[baking-soda]], spices and [[salt]] in another bowl."
         - "By hand, whisk the [[organic-light-brown-sugar|light brown sugar]], [[organic-granulated-sugar|granulated sugar]] and [[unsulphured-molasses|molasses]] into the [[vegan-butter|butter]] until smooth, then whisk in the flax mixture. Fold in the dry ingredients just until no dry flour remains."
         - "Cover and chill until firm enough to scoop, about **45 minutes** in the fridge or **20** in the freezer."
         - "Scoop, roll into balls, coat in [[organic-turbinado-sugar|turbinado]] and flatten slightly. Freeze any you're not baking now."
         - "Heat the oven to **350°F (175°C)** and line a baking sheet with parchment. Space the cookies 2 to 3 inches apart."
-        - "Bake a test cookie or two first, until the edges are firm and the centers are soft but not wet in the cracks. From frozen: start checking at **14 minutes**. From chilled: start checking at **11 minutes** for 3 tbsp cookies, or **9** for 1½ tbsp."
+        - "Bake a test cookie or two first, until the edges are firm and the centers are soft but not wet in the cracks. From frozen: start checking at **13 minutes**. From chilled: start checking at **11 minutes** for 3 tbsp cookies, or **9** for 1½ tbsp."
         - "Rap the pan on the counter 2 or 3 times while hot."
-        - "Cool on the sheet for **10 minutes**, then fully on a rack so the chew sets."
+        - "Cool on the sheet for **10 minutes**, then fully on a rack so the chew sets about **30 minutes**."
 ---
