@@ -46,8 +46,8 @@ const { recipe } = Astro.props;
     });
   };
   const refOf = (node: EventTarget | null) => (node instanceof Element ? node.closest('.ing-ref') : null);
-  const steps = document.querySelector('[aria-labelledby="rx-steps"]');
-  if (steps) {
+  // One steps window, or two when the recipe has a vegan version (only one shows at a time).
+  for (const steps of document.querySelectorAll('[aria-labelledby^="rx-steps"]')) {
     const onOpen = (e: Event) => {
       const ref = refOf(e.target);
       // pointerover repeats as the pointer crosses the ref's children; only act on entering it.
