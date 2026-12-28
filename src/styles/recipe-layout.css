@@ -5,7 +5,8 @@
    rules sit beside the engine's rather than under them (a layered site.css rule loses to any
    engine rule on the same property). Screen and lg up only, so phones, tablets and print keep the
    engine's single column. The windows are targeted by the aria-labelledby ids the engine's
-   Recipe.astro gives them. */
+   Recipe.astro gives them, by prefix: a vegan version's windows end in -vegan, and only one
+   version's are ever shown. */
 
 @media screen and (min-width: 64rem) {
   /* The board's lede measure; below lg <main> is narrow enough on its own. */
@@ -19,8 +20,8 @@
   }
 
   main .rx-recipe > * { grid-column: 1 / -1; }
-  main .rx-recipe > [aria-labelledby="rx-ingredients"] { grid-column: 1; }
-  main .rx-recipe > [aria-labelledby="rx-steps"] { grid-column: 2; }
+  main .rx-recipe > [aria-labelledby^="rx-ingredients"] { grid-column: 1; }
+  main .rx-recipe > [aria-labelledby^="rx-steps"] { grid-column: 2; }
 }
 
 /* Readability: the engine's ingredient list (16px names, 14px amounts), its measurement popovers
