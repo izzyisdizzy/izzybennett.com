@@ -32,7 +32,8 @@ Pages, with two small backends alongside it. Tech decisions, and why:
   `/upload` has inputs for all of them (Yield/Oven, the vegan.txt window, and a Key + Grams line under each
   ingredient) and checks `[[key]]` refs before publishing. Any field `/upload` can't
   edit must still round-trip through `toMarkdown`, so re-saving can't orphan a
-  `[[key]]` and break the build.
+  `[[key]]` and break the build. A new top-level field `/upload` writes must also be added to
+  `MANAGED_FIELDS` in auth-worker and deployed, or clearing it in the form brings it back.
 - `src/content/pages/*.md` — freeform pages, including the `izzys-cafe` entry
   whose markdown body **is** the cafe menu.
 - `src/content/projects/*.md` — the projects. Frontmatter (`title`, `tagline`,

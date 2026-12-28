@@ -207,7 +207,7 @@ const lights = '<span class="dz-window__light"></span><span class="dz-window__li
             <h3 class={labelCls}>Vegan ingredients *</h3>
             <button type="button" data-action="add-group" data-list="#vegan-ingredients-list" class={addBtn}>+ Group</button>
           </div>
-          <div id="vegan-ingredients-list" class="flex flex-col gap-4"></div>
+          <div id="vegan-ingredients-list" role="group" aria-label="Vegan ingredients" class="flex flex-col gap-4"></div>
           <div class={sectionHead}>
             <h3 class={labelCls}>Vegan steps <span class={hint}>(empty = same steps)</span></h3>
             <div class="flex flex-wrap justify-end gap-2">
@@ -382,7 +382,8 @@ const lights = '<span class="dz-window__light"></span><span class="dz-window__li
     const API = RECIPE_API;
     // Unsaved form content is autosaved here so it survives a full-page reload — most
     // importantly the GitHub OAuth round-trip, which navigates away and back. Holds
-    // { editingSlug, recipe, pendingDensities } where recipe is a readForm() snapshot.
+    // { editingSlug, recipe, pendingDensities, untickedVegan } where recipe is a readForm()
+    // snapshot and untickedVegan is the vegan version typed before its box was unticked, if any.
     const DRAFT_KEY = 'izzy-recipe-draft';
 
     // ---- Ingredient unit conversion (grams) -----------------------------
@@ -562,8 +563,9 @@ const lights = '<span class="dz-window__light"></span><span class="dz-window__li
 
       // badInput: a number input reports '' for unparseable text, which is still "set".
       const hasOverride = !!overrideEl.value.trim() || overrideEl.validity.badInput;
-      // A ratio typed into the prompt before the override was set must not still publish.
-      if (hasOverride) delete pendingDensities[nameKey];
+      // A ratio typed into the prompt before the override was set must not still publish — unless
+      // another row of the same ingredient (the vegan copy, say) has no override and relies on it.
+      if (hasOverride && !otherRowNeedsRatio(row, nameKey)) delete pendingDensities[nameKey];
       const needs =
         isVolumeUnit(unit) && !!name && qtyNum != null && qtyNum > 0 && !(nameKey in knownDensities) &&
         !hasOverride;
@@ -579,6 +581,15 @@ const lights = '<span class="dz-window__light"></span><span class="dz-window__li
         }
       }
     }
+
+    const otherRowNeedsRatio = (row, nameKey) =>
+      [...form.querySelectorAll('[data-unit="item-row"]')].some(
+        (other) =>
+          other !== row &&
+          !other.closest('.hidden') && // an unticked vegan version isn't in the file
+          densityKey(other.querySelector('[data-field="item-name"]').value) === nameKey &&
+          !other.querySelector('[data-field="item-grams-override"]').value.trim()
+      );
 
     // Re-evaluate every ingredient row's prompt (e.g. after /densities.json finishes loading,
     // which can arrive after the form is already populated from a draft or an edit).
@@ -600,10 +611,11 @@ const lights = '<span class="dz-window__light"></span><span class="dz-window__li
     // anything that adds, removes or reorders a step.
     function renumberSteps() {
       for (const items of form.querySelectorAll('.steps-items')) {
+        const label = veganFields.contains(items) ? 'Vegan step' : 'Step';
         [...items.children].forEach((row, i) => {
           const n = String(i + 1).padStart(2, '0');
           row.querySelector('[data-step-n]').textContent = n;
-          row.querySelector('[data-field="step"]').setAttribute('aria-label', `Step ${n}`);
+          row.querySelector('[data-field="step"]').setAttribute('aria-label', `${label} ${n}`);
         });
       }
     }
@@ -699,6 +711,10 @@ const lights = '<span class="dz-window__light"></span><span class="dz-window__li
     form.addEventListener('input', (e) => {
       // Editing a field validate() flagged clears the flag; the next publish re-checks.
       e.target.removeAttribute?.('aria-invalid');
+      // A step flagged for its [[key]] is just as often fixed from the ingredient's side.
+      if (e.target.matches('[data-field="item-key"], [data-field="item-name"]')) {
+        form.querySelectorAll('[data-field="step"][aria-invalid]').forEach((el) => el.removeAttribute('aria-invalid'));
+      }
       maybeUpdateItemRow(e.target);
       if (e.target.id === 'title') refreshSlug();
       formDirty = true;
@@ -983,8 +999,10 @@ const lights = '<span class="dz-window__light"></span><span class="dz-window__li
     function saveDraft() {
       const recipe = readForm();
       if (!hasContent(recipe)) { clearDraft(); return; }
+      // Not part of the recipe while unticked, but kept so ticking it again after a reload works.
+      const untickedVegan = hasVegan.checked ? undefined : readVegan();
       try {
-        localStorage.setItem(DRAFT_KEY, JSON.stringify({ editingSlug, recipe, pendingDensities }));
+        localStorage.setItem(DRAFT_KEY, JSON.stringify({ editingSlug, recipe, pendingDensities, untickedVegan }));
       } catch { /* quota/private mode — a lost autosave is non-fatal */ }
     }
 
@@ -1110,7 +1128,7 @@ const lights = '<span class="dz-window__light"></span><span class="dz-window__li
         (r.vegan
           ? validateItemFields('#vegan-ingredients-list') ??
             // Reused steps have to resolve against the vegan ingredients too.
-            validateStepRefs(r.vegan.ingredients, r.vegan.steps ? '#vegan-steps-list' : '#steps-list', 'Vegan version: ')
+            validateStepRefs(r.vegan.ingredients, r.vegan.steps ? '#vegan-steps-list' : '#steps-list', true)
           : null)
       );
     }
@@ -1145,8 +1163,10 @@ const lights = '<span class="dz-window__light"></span><span class="dz-window__li
     // Every [[key]] in a step must name exactly one ingredient — the site build fails on an
     // unknown or ambiguous reference (lookupRef in the engine), so catch it before committing.
     // Steps are read from the DOM (blank ones skipped, as readForm does) so the offending one
-    // can be flagged; the keys come from the ingredients readForm built. `prefix` opens the message.
-    function validateStepRefs(ingredients, stepsSel, prefix = '') {
+    // can be flagged; the keys come from the ingredients readForm built. `vegan` words the
+    // message for the vegan version, whose steps may be the shared originals.
+    function validateStepRefs(ingredients, stepsSel, vegan = false) {
+      const prefix = vegan ? 'Vegan version: ' : '';
       const keys = new Map();
       for (const g of ingredients) {
         for (const it of g.items) {
@@ -1164,7 +1184,7 @@ const lights = '<span class="dz-window__light"></span><span class="dz-window__li
           if (hits.length === 1) continue;
           flagField(stepEl);
           return hits.length === 0
-            ? `${prefix}Step ${n} references [[${key}]], but no ingredient has that key. Keys in this recipe: ${[...keys.keys()].sort().join(', ') || '(none)'}.`
+            ? `${prefix}Step ${n} references [[${key}]], but no ingredient has that key. Keys in ${vegan ? 'the vegan version' : 'this recipe'}: ${[...keys.keys()].sort().join(', ') || '(none)'}.`
             : `${prefix}Step ${n}: [[${key}]] matches ${hits.length} ingredients (${hits.join(', ')}) — give one of them a distinct key and reference that.`;
         }
       }
@@ -1458,12 +1478,15 @@ const lights = '<span class="dz-window__light"></span><span class="dz-window__li
 
       resetVegan();
       if (r.vegan) {
-        fillGroups('#vegan-ingredients-list', 'tpl-group', 'group', '.items-list', addItem, r.vegan.ingredients);
-        // Only when it has its own: an empty list means "same as the original", so seed nothing.
-        if (r.vegan.steps?.length) fillGroups('#vegan-steps-list', 'tpl-step-group', 'step-group', '.steps-items', addStep, r.vegan.steps);
-        fillList('#vegan-notes-list', 'note', r.vegan.notes);
+        fillVegan(r.vegan);
         showVegan(true);
       }
+    }
+    function fillVegan(v) {
+      fillGroups('#vegan-ingredients-list', 'tpl-group', 'group', '.items-list', addItem, v.ingredients);
+      // Only when it has its own: an empty list means "same as the original", so seed nothing.
+      if (v.steps?.length) fillGroups('#vegan-steps-list', 'tpl-step-group', 'step-group', '.steps-items', addStep, v.steps);
+      fillList('#vegan-notes-list', 'note', v.notes);
     }
     function resetVegan() {
       for (const sel of ['#vegan-ingredients-list', '#vegan-steps-list', '#vegan-notes-list']) $(sel).innerHTML = '';
@@ -1586,6 +1609,7 @@ const lights = '<span class="dz-window__light"></span><span class="dz-window__li
         Object.assign(pendingDensities, saved.pendingDensities);
       }
       fillForm(saved.recipe);
+      if (saved.untickedVegan?.ingredients?.length) fillVegan(saved.untickedVegan);
       if (saved.editingSlug) {
         // The recipe index isn't loaded yet, so apply edit-mode chrome directly instead of
         // via enterEditMode; loadRecipeIndex fixes up picker.value once the option exists.
